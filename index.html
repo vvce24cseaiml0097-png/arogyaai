@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AROGYAAI – Preventive health screening</title>
+<style>
+:root{--bg:#06172e;--card:#0d2444;--line:#24456f;--text:#eef6ff;--mute:#9db5d4;--teal:#35d6c2;--coral:#ff7a6b;--gold:#ffc857}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 80% 0,#12406a,var(--bg) 55%) fixed;color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 24px;padding:14px 6%;background:#06172eee;border-bottom:1px solid var(--line)}
+nav b{margin-right:auto;font-size:20px}
+nav a{color:var(--mute);text-decoration:none}nav a.on{color:var(--teal);border-bottom:2px solid var(--teal)}
+section{display:none;max-width:1140px;margin:auto;padding:36px 20px;min-height:75vh}section.on{display:block}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.1;margin-bottom:18px}h2{font-size:30px;margin-bottom:18px}h3{margin-bottom:10px}
+p{color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.big{font-size:32px;font-weight:700;color:var(--teal)}
+.btn{display:inline-block;background:var(--teal);color:#042027;border:0;border-radius:8px;padding:13px 24px;font:600 16px inherit;font-family:inherit;cursor:pointer;text-decoration:none;margin-top:18px}
+label{display:block;margin-bottom:10px;color:var(--mute)}
+input[type=number],input[type=text],input[type=date],textarea,select{width:100%;padding:10px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit}
+.check{display:flex;gap:10px}
+#dna{width:100%;height:430px;touch-action:pan-y}
+#ring{width:210px;height:210px;border-radius:50%;margin:10px auto 18px;display:grid;place-items:center;background:conic-gradient(var(--line) 0 100%)}
+#ring span{width:165px;height:165px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:38px;font-weight:700}
+.bar{display:grid;grid-template-columns:70px 1fr 55px;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.bar i{height:11px;background:var(--teal);border-radius:6px}
+table{width:100%;border-collapse:collapse;text-align:center}td,th{border:1px solid var(--line);padding:10px}
+svg{width:100%;height:auto}
+footer{border-top:1px solid var(--line);padding:24px 6%;color:var(--mute);text-align:center}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#020617;--card:#ffffff0b;--line:#ffffff1a;--text:#e2e8f0;--mute:#94a3b8;--teal:#22d3ee;--coral:#f472b6;--gold:#a78bfa}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Segoe UI",sans-serif;background:linear-gradient(#38bdf80d 1px,transparent 1px) 0 0/44px 44px fixed,linear-gradient(90deg,#38bdf80d 1px,transparent 1px) 0 0/44px 44px fixed,radial-gradient(circle at 25% 0,#06b6d42b,transparent 40%) fixed,radial-gradient(circle at 100% 40%,#7c3aed2b,transparent 40%) fixed,var(--bg)}
+h1,h2,h3,nav b,.big{font-family:"Space Grotesk",sans-serif}
+h1,.big,nav b{background:linear-gradient(92deg,#67e8f9,#38bdf8 35%,#a78bfa 70%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{backdrop-filter:blur(18px);border-radius:22px;transition:border-color .2s}.card:hover{border-color:#22d3ee66}
+nav{background:#030a1fe6;backdrop-filter:blur(18px);align-items:center}
+nav a{padding:6px 10px;border-radius:12px;border:1px solid transparent}
+nav a.on{border:1px solid #22d3ee55;background:linear-gradient(90deg,#06b6d440,#8b5cf633);color:#22d3ee}
+.btn{background:linear-gradient(90deg,#06b6d4,#8b5cf6);color:#fff;border-radius:14px;box-shadow:0 10px 30px #06b6d440}
+#theme{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer}
+#ring span{background:#0a1630}
+.bar i{background:linear-gradient(90deg,#0ea5e9,#8b5cf6)}
+.ecg{width:260px;margin-top:20px}.ecg path{fill:none;stroke:#22d3ee;stroke-width:2.5;stroke-dasharray:600;animation:ecg 3.2s linear infinite}
+@keyframes ecg{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+body.light{--bg:#f1f5f9;--card:#ffffffcc;--line:#0f172a1f;--text:#0f172a;--mute:#475569;--teal:#0e7490}
+body.light nav{background:#fffffff2}body.light #ring span{background:#fff}
+@media(prefers-reduced-motion:reduce){.ecg path{animation:none}html{scroll-behavior:auto}}
+@media print{nav{display:none}body{padding:0}}
+#home{max-width:1600px;padding-inline:5%}
+#home h1{font-size:clamp(40px,5.2vw,84px);font-weight:700}
+#home>.two{min-height:80vh}
+#dna{height:600px}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.btn{border-radius:40px;background:linear-gradient(90deg,#2563eb,#7c3aed)}
+.card{transition:transform .2s,border-color .2s}.grid .card:hover{transform:perspective(700px) rotateX(5deg) translateY(-6px)}
+body.light #stars{opacity:.3;filter:invert(1)}
+</style></head><body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<nav><b>✚ AROGYAAI</b><a href="#home">Home</a><a href="#bmi">BMI predictor</a><a href="#group">My group</a><a href="#dash">Dashboard</a><a href="#about">About</a><button id="theme" type="button">Light or dark</button></nav>
+
+<section id="home">
+<div class="two">
+<div><h1>Understand Today.<br>Prevent Tomorrow.</h1>
+<p>Answer a few health questions and get a screening estimate in seconds. Built to help health camps use limited test kits well.</p>
+<a class="btn" href="#dash">Start screening</a><svg class="ecg" viewBox="0 0 300 60" aria-hidden="true" style="display:block"><path d="M0 30H70L85 8L100 52L115 30H170L185 12L200 48L215 30H300"/></svg></div>
+<canvas id="dna" aria-label="Rotating 3D DNA helix"></canvas>
+</div>
+<h2>How it works</h2>
+<div class="grid">
+<div class="card"><h3>1. Enter details</h3><p>Height, weight, age and a few yes or no questions.</p></div>
+<div class="card"><h3>2. See the estimate</h3><p>A model compares the answers with patterns in survey data.</p></div>
+<div class="card"><h3>3. Get tested</h3><p>A flagged result means a proper blood test is worth doing.</p></div>
+</div>
+</section>
+
+<div id="tools"></div>
+
+<section id="dash">
+<h2>Dashboard</h2>
+<p id="status">Loading results from the server…</p>
+<div class="grid" id="tiles"></div>
+<div class="grid">
+<div class="card"><h3>Diabetes or prediabetes by age</h3><div id="ages"></div></div>
+<div class="card"><h3>Test results (confusion matrix)</h3><div id="cm"></div></div>
+<div class="card"><h3>Population groups</h3><svg id="plot" viewBox="0 0 300 220" role="img" aria-label="Scatter plot of groups"></svg></div>
+</div>
+<div class="grid" id="groups"></div>
+<div class="card" style="max-width:520px"><h3>Calibration curve</h3><p>Points near the dashed line mean the estimates match how often the outcome really occurs.</p><svg id="cal" viewBox="0 0 300 300" role="img" aria-label="Calibration curve"></svg></div>
+</section>
+
+<section id="about">
+<h2>About the project</h2>
+<div class="grid">
+<div class="card"><h3>Data</h3><p>UCI CDC Diabetes Health Indicators: self-reported US survey answers.</p></div>
+<div class="card"><h3>Models</h3><p>Gradient boosting for risk, linear regression for BMI and K-Means for grouping.</p></div>
+<div class="card"><h3>Limits</h3><p>It may not apply to people in India. It can miss cases and raise false alarms.</p></div>
+</div>
+</section>
+<footer><b>Responsible use: educational screening support only. Clinical decisions require qualified healthcare professionals. Groups are statistical patterns, not diagnoses.</b><br>AROGYAAI. A hackathon project for preventive health screening.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+document.getElementById("theme").onclick=()=>document.body.classList.toggle("light");
+const $=id=>document.getElementById(id), pc=v=>(v*100).toFixed(1)+"%";
+const ages=["18–24","25–29","30–34","35–39","40–44","45–49","50–54","55–59","60–64","65–69","70–74","75–79","80+"];
+const yn={HighBP:"High blood pressure",HighChol:"High cholesterol",Smoker:"Smoked 100+ cigarettes in life",Stroke:"Had a stroke",HeartDiseaseorAttack:"Heart disease or attack",PhysActivity:"Physically active in last 30 days",Fruits:"Eats fruit daily",Veggies:"Eats vegetables daily",HvyAlcoholConsump:"Heavy alcohol use",DiffWalk:"Difficulty walking or climbing stairs"};
+const opt=a=>a.map((t,i)=>[i+1,t]);
+const sel={Age:["Age group",opt(ages)],Sex:["Sex",[[0,"Female"],[1,"Male"]]],GenHlth:["General health",opt(["Excellent","Very good","Good","Fair","Poor"])]};
+const tools={bmi:["BMI predictor","Estimates the typical BMI for people with these answers.","Age Sex GenHlth PhysHlth MentHlth PhysActivity Fruits Veggies Smoker HighBP HighChol DiffWalk"],
+risk:["Diabetes screening","Estimates whether a diabetes test is worth doing.","body Sex GenHlth PhysHlth MentHlth HighBP HighChol Smoker Stroke HeartDiseaseorAttack PhysActivity Fruits Veggies HvyAlcoholConsump DiffWalk"],
+group:["My population group","Finds which group of survey answers you are closest to.","body Age GenHlth PhysHlth MentHlth PhysActivity Fruits Veggies"]};
+const field=k=>k=="body"?'<label>Height (cm)<input type="number" name="h" min="100" max="230" required></label><label>Weight (kg)<input type="number" name="w" min="30" max="250" step="0.1" required></label>':sel[k]?`<label>${sel[k][0]}<select name="${k}" required><option value="">Choose</option>${sel[k][1].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("")}</select></label>`:yn[k]?`<label class="check"><input type="checkbox" name="${k}">${yn[k]}</label>`:`<label>${k=="PhysHlth"?"Days of poor physical health":"Days of poor mental health"} (last 30)<input type="number" name="${k}" min="0" max="30" value="0" required></label>`;
+const danger=["Vomiting, confusion or unusual drowsiness","Deep or fast breathing","Chest pain or fainting"],warn=["Very thirsty","Urinating often, especially at night","Weight loss without trying","Blurred vision","Wounds that heal slowly","Unusual tiredness"];
+const box=(t,k)=>`<label class="check"><input type="checkbox" data-x="${k}" value="${t}">${t}</label>`;
+const reg=`<h3>1. Patient registration</h3><label>Full name<input type="text" data-x="name" required></label><label>Age in years (18 or older)<input type="number" data-x="age" min="18" max="120" required></label><label>Phone or email<input type="text" data-x="contact" required></label><label>Health history<textarea data-x="history" rows="3"></textarea></label><h3>2. Diabetes risk assessment</h3>`;
+const extra=`<h3>Symptoms now</h3><p>If you have any of the first three and feel very unwell, call 112 or 108 now.</p>${danger.map(t=>box(t,"danger")).join("")}${warn.map(t=>box(t,"warn")).join("")}<h3>Recent blood test (leave blank if none)</h3><label>HbA1c (%)<input type="number" data-x="a1c" min="3" max="20" step="0.1"></label><label>Fasting glucose (mg/dL)<input type="number" data-x="fpg" min="40" max="600"></label>${box("Currently pregnant","preg")}<h3>Blood pressure and family</h3><label>Upper reading, if measured (mmHg)<input type="number" data-x="sys" min="60" max="260"></label><label>Lower reading (mmHg)<input type="number" data-x="dia" min="30" max="160"></label>${box("Parent, brother or sister has diabetes","fam")}`;
+function advise(form,out,r,d){
+ const all=k=>[...form.querySelectorAll(`[data-x="${k}"]`)],ticked=k=>all(k).filter(e=>e.checked).map(e=>e.value),val=k=>all(k)[0].value;
+ const a=+val("a1c"),f=+val("fpg"),bp=+val("sys")>=140||+val("dia")>=90,w=ticked("warn"),fam=ticked("fam").length,preg=ticked("preg").length;
+ const high=a>=6.5||f>=126,mid=a>=5.7||f>=100;
+ const [level,when]=ticked("danger").length?["Emergency","Go to a hospital now. Call 112 or 108. Do not wait for an appointment."]
+  :high||w.length?["Urgent","See a doctor within the next few days."]
+  :preg?["See your doctor","Ask about pregnancy diabetes tests at your next visit, soon."]
+  :mid||r.flag||fam?["Early action","Book a doctor visit or blood test in the next few weeks."]
+  :["Routine","Keep up regular check-ups. This does not rule out diabetes."];
+ const steps=[level=="Routine"?"Ask about testing at your next check-up.":"Consult a doctor about HbA1c or fasting plasma glucose tests."];
+ if(bp)steps.push("Your blood pressure reading is high. Ask a doctor to check it again.");
+ if(fam)steps.push("Tell the doctor about diabetes in your family.");
+ steps.push("The doctor confirms any diagnosis and decides on treatment. Do not start or stop medicine based on this report.");
+ out.insertAdjacentHTML("afterbegin","<h3>3. AI risk classification</h3>");
+ out.insertAdjacentHTML("beforeend",`<h3 style="margin-top:20px">4. Medical testing guidance</h3><p><b>${level}:</b> ${when}</p><ul style="margin-left:18px">${steps.map(s=>`<li>${s}</li>`).join("")}</ul>
+<h3 style="margin-top:20px">5. Doctor referral</h3><label>Specialist<select id="doc"><option>General physician</option><option>Diabetologist</option><option>Endocrinologist</option></select></label><label>Preferred date<input type="date" id="when"></label><label>Clinic email (optional)<input type="text" id="mail"></label><button type="button" class="btn" id="ask">Email appointment request</button><p>This prepares a request. The appointment is not booked until the clinic confirms.</p>
+<h3 style="margin-top:20px">6. Patient care report</h3><button type="button" class="btn" id="pdf">Download PDF report</button>`);
+ addRecord({Name:val("name"),Age:val("age"),Contact:val("contact"),BMI:d.BMI.toFixed(1),Estimate:pc(r.probability),Priority:level,Advice:when,Time:new Date().toLocaleString()});
+ const request=()=>`Appointment request: ${$("doc").value}, preferred date ${$("when").value||"any"}. Patient: ${val("name")}, age ${val("age")}, contact ${val("contact")}. Screening advice: ${level}.`;
+ $("ask").onclick=()=>location.href=`mailto:${encodeURIComponent($("mail").value)}?subject=Appointment%20request&body=${encodeURIComponent(request())}`;
+ $("pdf").onclick=()=>{if(!window.jspdf)return alert("Connect to the internet and reload to make the PDF.");
+  const doc=new jspdf.jsPDF();let y=18;
+  const line=(t,size=11)=>{doc.setFontSize(size);doc.splitTextToSize(t,180).forEach(s=>{if(y>282){doc.addPage();y=18}doc.text(s,15,y);y+=size*.55})};
+  line("ArogyaAI patient care report",18);line(new Date().toLocaleString());y+=4;line("Patient information and answers",14);
+  form.querySelectorAll("input,select,textarea").forEach(e=>{if(e.type=="checkbox"&&!e.checked)return;
+   const l=e.closest("label").firstChild.textContent.trim();
+   line(e.type=="checkbox"?"Yes: "+e.value:`${l}: ${e.tagName=="SELECT"?e.selectedOptions[0].text:e.value||"Not given"}`)});
+  line("Items not listed as Yes were not ticked.",9);y+=4;line("Screening result",14);
+  line(`Model estimate (diabetes or prediabetes): ${pc(r.probability)}. ${r.flag?"Flagged for testing.":"Not flagged."}`);line(`BMI: ${d.BMI.toFixed(1)}`);
+  y+=4;line("Recommended next steps",14);line(`${level}: ${when}`);steps.forEach(s=>line("- "+s));line(request());
+  y+=4;line("Educational screening only, not a medical diagnosis.");doc.save("arogyaai_report.pdf")}}
+$("tools").outerHTML=Object.entries(tools).map(([id,[title,info,f]])=>`<section id="${id}"><h2>${title}</h2><p>${info}</p><div class="two" style="align-items:start;margin-top:18px"><form class="card" data-tool="${id}">${id=="risk"?reg:""}${f.split(" ").map(field).join("")}${id=="risk"?extra:""}<button class="btn">Show my result</button></form><div class="card" aria-live="polite"><div id="out-${id}"><p>Fill in the form to see your result.</p></div><p style="margin-top:14px">Educational screening only, not a medical diagnosis.</p></div></div></section>`).join("");
+document.querySelectorAll("form").forEach(form=>form.onsubmit=async e=>{e.preventDefault();
+ const id=form.dataset.tool,out=$("out-"+id),d={};
+ [...form.elements].forEach(el=>{if(el.name)d[el.name]=el.type=="checkbox"?+el.checked:+el.value});
+ if(d.h){d.BMI=d.w/(d.h/100)**2;delete d.h;delete d.w}
+ if(id=="risk")d.Age=Math.max(1,Math.min(13,Math.floor((+form.querySelector('[data-x="age"]').value-25)/5)+2));
+ out.textContent="Checking…";
+ try{const res=await fetch("/api/"+(id=="risk"?"diabetes":id),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});
+  if(!res.ok)throw 0;const r=await res.json();
+  if(id=="bmi")out.innerHTML=`<div class="big">${r.bmi.toFixed(1)}</div><p>Typical BMI for these answers. This is not your measured BMI. Average test error is about ${r.mae.toFixed(1)}.</p>`;
+  else if(id=="group")out.innerHTML=`<div class="big">Group ${r.group}</div><p>A statistical grouping, not a diagnosis. Compare the groups on the Dashboard.</p>`;
+  else out.innerHTML=`<div class="big" style="color:var(--${r.flag?"coral":"teal"})">${pc(r.probability)}</div><h3>${r.flag?"Flagged: a diabetes test is suggested":"Not flagged by this screening"}</h3><p>Your BMI: ${d.BMI.toFixed(1)}</p><h3 style="margin-top:14px">What if?</h3>${r.whatif.map(w=>`<p>${w[0]}: ${pc(w[1])}</p>`).join("")}<p>This shows how the model behaves, not proven health effects.</p>`;
+  if(id=="risk")advise(form,out,r,d);
+ }catch{out.textContent="No result. Check that the new server.py is running."}});
+const box6=document.createElement("div");box6.style.marginBottom="36px";box6.append(...$("risk").childNodes);$("risk").remove();$("dash").prepend(box6);
+const rank=["Emergency","Urgent","See your doctor","Early action","Routine"],cols=["Name","Age","Contact","BMI","Estimate","Priority","Advice","Time"];
+let records=[];try{records=JSON.parse(localStorage.getItem("arogyaRecords"))||[]}catch{}
+const reg6=document.createElement("div");reg6.className="card";reg6.style.marginBottom="22px";
+reg6.innerHTML='<h3>Patient register: who to follow up first</h3><p id="count"></p><div style="overflow-x:auto"><table id="list"></table></div><button type="button" class="btn" id="csv">Download all records</button> <button type="button" class="btn" id="wipe">Delete all records</button>';
+box6.after(reg6);
+const safe=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sorted=()=>[...records].sort((a,b)=>rank.indexOf(a.Priority)-rank.indexOf(b.Priority)||parseFloat(b.Estimate)-parseFloat(a.Estimate));
+function showRecords(){$("count").textContent=records.length+" screenings saved in this browser.";
+ $("list").innerHTML=records.length?`<tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr>`+sorted().map(x=>`<tr>${cols.map(c=>`<td>${safe(x[c])}</td>`).join("")}</tr>`).join(""):""}
+function store(){try{localStorage.setItem("arogyaRecords",JSON.stringify(records))}catch{}showRecords()}
+function addRecord(x){records.push(x);store()}
+$("csv").onclick=()=>{const cell=v=>`"${String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')}"`;
+ const text="\ufeff"+[cols,...sorted().map(x=>cols.map(c=>x[c]))].map(row=>row.map(cell).join(",")).join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/csv"}));a.download="patient_records.csv";a.click()};
+$("wipe").onclick=e=>{if(e.target.textContent!="Click again to delete"){e.target.textContent="Click again to delete";return}records=[];store();e.target.textContent="Delete all records"};
+showRecords();
+function route(){const p=location.hash.slice(1)||"home";
+ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==p));
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash=="#"+p));scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+
+fetch("/api/stats").then(r=>r.json()).then(s=>{
+ $("status").textContent="Results calculated by the server from diabetes.csv.";
+ $("tiles").innerHTML=[["Records",s.records.toLocaleString()],["With diabetes or prediabetes",pc(s.positive)],["Average BMI",s.meanBMI.toFixed(1)],["Accuracy",pc((s.cm[0][0]+s.cm[1][1])/s.cm.flat().reduce((a,b)=>a+b))],["Precision",pc(s.precision)],["Recall",pc(s.recall)],["F1 score",pc(s.f1)],["Specificity",pc(s.cm[0][0]/(s.cm[0][0]+s.cm[0][1]))],["Accuracy if nobody is flagged",pc(1-s.positive)],["BMI error (MAE)",s.mae.toFixed(2)],["Silhouette score",s.silhouette.toFixed(2)]]
+  .map(([n,v])=>`<div class="card"><div class="big">${v}</div><p>${n}</p></div>`).join("");
+ const a=Object.entries(s.ageRate).sort((x,y)=>x[0]-y[0]),m=Math.max(...a.map(x=>x[1]));
+ $("ages").innerHTML=a.map(([k,v])=>`<div class="bar"><span>${ages[k-1]}</span><div><i style="display:block;width:${v/m*100}%"></i></div><span>${pc(v)}</span></div>`).join("");
+ const c=s.cm;$("cm").innerHTML=`<table><tr><th></th><th>Not flagged</th><th>Flagged</th></tr><tr><th>No diabetes</th><td>${c[0][0]}</td><td>${c[0][1]}</td></tr><tr><th>Diabetes</th><td>${c[1][0]}</td><td>${c[1][1]}</td></tr></table>`;
+ const col=["var(--teal)","var(--gold)","var(--coral)"],xs=s.points.map(p=>p.x),ys=s.points.map(p=>p.y),
+  sc=(v,l,n)=>(v-Math.min(...l))/(Math.max(...l)-Math.min(...l)||1)*n+8;
+ $("plot").innerHTML=s.points.map(p=>`<circle cx="${sc(p.x,xs,284)}" cy="${sc(p.y,ys,204)}" r="2" fill="${col[p.g]}"/>`).join("");
+ $("groups").innerHTML=s.groups.map((g,i)=>`<div class="card" style="border-top:5px solid ${col[i]}"><h3>Group ${"ABC"[i]}</h3><p>${s.sizes[i].toLocaleString()} people<br>Average BMI ${g.BMI}<br>High blood pressure ${pc(g.HighBP)}<br>High cholesterol ${pc(g.HighChol)}<br>Physically active ${pc(g.PhysActivity)}</p></div>`).join("");
+ const P=v=>40+v*240,Q=v=>260-v*240,pts=s.calibration||[],txt=(a,b,t)=>`<text x="${a}" y="${b}" fill="currentColor" font-size="12" text-anchor="middle">${t}</text>`;
+ $("cal").innerHTML=`<path d="M40 20V260H280" fill="none" stroke="currentColor"/><path d="M40 260L280 20" stroke="currentColor" stroke-dasharray="5"/><polyline points="${pts.map(p=>P(p[0])+","+Q(p[1])).join(" ")}" fill="none" stroke="#22d3ee" stroke-width="3"/>${pts.map(p=>`<circle cx="${P(p[0])}" cy="${Q(p[1])}" r="4" fill="#22d3ee"/>`).join("")}${txt(160,292,"Model estimate, 0 to 100%")}${txt(160,14,"Actual rate (up) compared with estimate (across)")}${txt(28,265,"0")}${txt(24,25,"100%")}`;
+ const names={BMI:"BMI",HighBP:"high blood pressure",HighChol:"high cholesterol",PhysActivity:"physical activity"},total=s.sizes.reduce((a,b)=>a+b);
+ [...$("groups").children].forEach((card,i)=>{const hi=[],lo=[];
+  Object.keys(names).forEach(k=>{const avg=s.groups.reduce((t,g,j)=>t+g[k]*s.sizes[j],0)/total,diff=s.groups[i][k]-avg;
+   if(Math.abs(diff)>(k=="BMI"?1:.05))(diff>0?hi:lo).push(names[k])});
+  card.insertAdjacentHTML("beforeend",`<p style="margin-top:10px">Compared with everyone: ${hi.length?"higher "+hi.join(", ")+". ":""}${lo.length?"Lower "+lo.join(", ")+".":""}${hi.length+lo.length?"":"close to average."}</p>`)});
+}).catch(()=>$("status").textContent="No data. Run python server.py and open http://localhost:8000.");
+
+const cv=$("dna"),x=cv.getContext("2d");let t=0,tilt=0;
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+cv.onpointermove=e=>{tilt=(e.offsetX/cv.clientWidth-.5)*.8;if(still)draw()};
+function draw(){const W=cv.width=cv.clientWidth,H=cv.height=cv.clientHeight,dots=[],R=Math.min(150,W*.3);
+ for(let i=0;i<30;i++){const y=(i/29-.5)*H*.88,a=i*.42+t,pair=[0,Math.PI].map(o=>{const z=Math.sin(a+o),k=1+z*.22;
+   return{x:W/2+Math.cos(a+o)*R*k+y*tilt*.5,y:H/2+y+z*18,z,k,c:o?"#b98cff":"#3fe0f5"}});
+  x.strokeStyle="#cfe0ffcc";x.lineWidth=4;x.beginPath();x.moveTo(pair[0].x,pair[0].y);x.lineTo(pair[1].x,pair[1].y);x.stroke();dots.push(...pair)}
+ dots.sort((a,b)=>a.z-b.z).forEach(p=>{const r=13*p.k,g=x.createRadialGradient(p.x-r/3,p.y-r/3,1,p.x,p.y,r);
+  g.addColorStop(0,"#fff");g.addColorStop(.35,p.c);g.addColorStop(1,p.c+"99");x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,r,0,7);x.fill()})}
+const sv=$("stars"),sx=sv.getContext("2d"),stars=Array.from({length:260},()=>[Math.random(),Math.random(),Math.random()*2+.5]);
+let mx=0;
+function sky(){const W=sv.width=innerWidth,H=sv.height=innerHeight;sx.fillStyle="#9fc8ff";
+ stars.forEach(([a,b,s])=>sx.fillRect((a*W+mx*s*14+W)%W,((b*H-scrollY*s*.08)%H+H)%H,s,s))}
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;sky()});addEventListener("scroll",sky);addEventListener("resize",sky);sky();
+(function loop(){if(cv.clientWidth){t+=.015;draw()}if(!still)requestAnimationFrame(loop);else if(!cv.clientWidth)setTimeout(loop,300)})();
+</script></body></html>
